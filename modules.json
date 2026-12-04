@@ -1504,7 +1504,8 @@
         "vurguText": "var(--mx-site-primary-contrast, #ffffff)",
         "logoH": "64px",
         "bgcolor": "var(--mx-site-bg, #ffffff)",
-        "color": "var(--mx-site-text, #111318)"
+        "color": "var(--mx-site-text, #111318)",
+        "logoimg": ""
       },
       "data": [],
       "veri": {
@@ -1791,83 +1792,101 @@
         "karartmaRenk": "#0b0d12",
         "accent": "var(--mx-site-primary, #2563eb)",
         "accentInk": "color-mix(in srgb, var(--mx-site-primary, #2563eb) 70%, var(--mx-site-text, #111318))",
-        "bgcolor": "var(--mx-site-bg, #ffffff)",
-        "color": "var(--mx-site-text, #111318)"
+        "bgcolor": "var(--mx-site-surface-2, #ececea)",
+        "color": "var(--mx-site-text, #111318)",
+        "cardbg": "var(--mx-site-surface, #ffffff)",
+        "titlecolor": "var(--mx-site-text, #1b1b1b)",
+        "textcolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 72%, var(--mx-site-bg, #ffffff))",
+        "badge": {
+          "tr": "Hizmetlerimiz",
+          "en": "Our services",
+          "ar": "خدماتنا"
+        },
+        "title": {
+          "tr": "Neler yapıyoruz?",
+          "en": "What do we do?",
+          "ar": "ماذا نقدّم؟"
+        },
+        "description": {
+          "tr": "Tesisattan otomasyona; keşif, uygulama ve ölçüm.",
+          "en": "From wiring to automation; survey, installation and testing.",
+          "ar": "من التمديدات إلى الأتمتة؛ معاينة وتنفيذ وقياس."
+        }
       },
       "data": [
         {
-          "ikon": "electrical_services",
-          "baslik": {
+          "icon": "electrical_services",
+          "name": {
             "tr": "Elektrik tesisatı",
             "en": "Electrical wiring",
             "ar": "التمديدات الكهربائية"
           },
-          "metin": {
+          "description": {
             "tr": "Konut, ofis ve işyeri için kablolama, priz ve aydınlatma hatları.",
             "en": "Cabling, socket and lighting circuits for homes, offices and shops.",
             "ar": "كابلات ومآخذ ودوائر إنارة للمنازل والمكاتب والمحلات."
           }
         },
         {
-          "ikon": "electric_meter",
-          "baslik": {
+          "icon": "electric_meter",
+          "name": {
             "tr": "Pano ve dağıtım",
             "en": "Panels and distribution",
             "ar": "اللوحات والتوزيع"
           },
-          "metin": {
+          "description": {
             "tr": "Dağıtım panosu, sigorta ve kaçak akım koruması; etiketli ve şemalı.",
             "en": "Distribution boards, fuses and residual-current protection; labelled and documented.",
             "ar": "لوحات توزيع ومصاهر وحماية من التسرب؛ موسومة وموثّقة بمخططات."
           }
         },
         {
-          "ikon": "lightbulb",
-          "baslik": {
+          "icon": "lightbulb",
+          "name": {
             "tr": "Aydınlatma",
             "en": "Lighting",
             "ar": "الإنارة"
           },
-          "metin": {
+          "description": {
             "tr": "LED aydınlatma, armatür değişimi ve zaman ya da sensör kontrolü.",
             "en": "LED lighting, fixture replacement and timer or sensor control.",
             "ar": "إنارة LED واستبدال الوحدات وتحكّم بالمؤقّت أو المستشعر."
           }
         },
         {
-          "ikon": "settings_input_component",
-          "baslik": {
+          "icon": "settings_input_component",
+          "name": {
             "tr": "Otomasyon",
             "en": "Automation",
             "ar": "الأتمتة"
           },
-          "metin": {
+          "description": {
             "tr": "PLC, sensör ve kontrol panosu ile basit proses otomasyonu.",
             "en": "Simple process automation with PLCs, sensors and control panels.",
             "ar": "أتمتة عمليات بسيطة باستخدام وحدات PLC ومستشعرات ولوحات تحكّم."
           }
         },
         {
-          "ikon": "speed",
-          "baslik": {
+          "icon": "speed",
+          "name": {
             "tr": "Test ve ölçüm",
             "en": "Testing and measurement",
             "ar": "الفحص والقياس"
           },
-          "metin": {
+          "description": {
             "tr": "Topraklama ve izolasyon ölçümü, yük ve kaçak akım kontrolü.",
             "en": "Earthing and insulation measurements, load and leakage-current checks.",
             "ar": "قياس التأريض والعزل وفحص الأحمال وتيار التسرّب."
           }
         },
         {
-          "ikon": "build",
-          "baslik": {
+          "icon": "build",
+          "name": {
             "tr": "Bakım ve arıza",
             "en": "Maintenance and repair",
             "ar": "الصيانة والأعطال"
           },
-          "metin": {
+          "description": {
             "tr": "Periyodik bakım ve arıza müdahalesi; acil çağrı hattı.",
             "en": "Periodic maintenance and fault response; emergency call line.",
             "ar": "صيانة دورية ومعالجة الأعطال؛ خط للاتصال الطارئ."
@@ -1882,7 +1901,7 @@
       "name": "Zaman Takvim Yaprağı — koparılan takvim sayfaları",
       "desing": {
         "max": "1200px",
-        "bgcolor": "var(--mx-site-surface, #f6f7f9)",
+        "bgcolor": "var(--mx-site-bg, #ffffff)",
         "accent": "var(--mx-site-primary, #2563eb)",
         "accentText": "var(--mx-site-primary-contrast, #ffffff)",
         "cardbg": "var(--mx-site-surface, #ffffff)",
@@ -2000,8 +2019,8 @@
       "name": "Ekip Petek — altıgen portrelerle bal peteği",
       "desing": {
         "max": "1200px",
-        "bgcolor": "var(--mx-site-primary, #2563eb)",
-        "accent": "var(--mx-site-primary-contrast, #ffffff)",
+        "bgcolor": "var(--mx-site-bg, #ffffff)",
+        "accent": "var(--mx-site-primary, #2563eb)",
         "accentText": "var(--mx-site-primary, #2563eb)",
         "linecolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 18%, transparent)",
         "cardbg": "var(--mx-site-surface, #ffffff)",
@@ -2444,7 +2463,7 @@
       "name": "SSS İkon Karo — açılınca satıra yayılan ikonlu karolar",
       "desing": {
         "max": "900px",
-        "bgcolor": "var(--mx-site-surface, #f6f7f9)",
+        "bgcolor": "var(--mx-site-bg, #ffffff)",
         "accent": "var(--mx-site-primary, #2563eb)",
         "accentText": "var(--mx-site-primary-contrast, #ffffff)",
         "linecolor": "color-mix(in srgb, var(--mx-site-text, #1b1b1b) 18%, transparent)",
@@ -2884,7 +2903,7 @@
       "local": "body",
       "desing": {
         "img": "sanayi-ekip-saha.webp",
-        "bgcolor": "var(--mx-site-bg, #ffffff)",
+        "bgcolor": "var(--mx-site-surface-2, #ececea)",
         "stil": "cerceve-ofset",
         "name": {
           "tr": "Volt Elektrik",
@@ -3134,7 +3153,11 @@
       "desing": {
         "max": "1200px",
         "bgcolor": "var(--mx-site-bg, #ffffff)",
-        "text": "var(--mx-site-text, #111318)",
+        "text": {
+          "tr": "İki iş günü içinde dönüş yaparız. Bu demo sitede veri saklanmaz.",
+          "en": "We reply within two business days. No data is stored on this demo site.",
+          "ar": "نردّ خلال يومي عمل. لا تُحفظ أي بيانات في هذا الموقع التجريبي."
+        },
         "btn1Url": "teklif-al",
         "btn2Url": "hizmetler",
         "number": "903420260101",

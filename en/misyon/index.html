@@ -49,7 +49,7 @@
   <link rel="stylesheet" href="/src/mx-ui.css?v=1e0459e3" />
   <link rel="stylesheet" href="/src/material-symbols-outlined.css?v=627a4927" />
   
-  <link rel="stylesheet" href="/src/cookie.css?v=86fd23c5" />
+  <link rel="stylesheet" href="/src/cookie.css?v=6c3fbe06" />
   <link rel="stylesheet" href="/src/swiper-bundle.min.css?v=ca16ef6e" />
   <link rel="shortcut icon" href="/img/icon.png?v=dcca9314" type="image/png" />
   <link rel="apple-touch-icon" href="/img/icon.png" />
@@ -97,7 +97,7 @@
         "@type": "ImageObject",
         "url": "https://elektrik.webyapar.com/img/logo.png"
       },
-      "dateModified": "2026-11-12T07:35:27.665Z",
+      "dateModified": "2026-12-03T21:48:27.932Z",
       "breadcrumb": {
         "@id": "https://elektrik.webyapar.com/en/misyon/#breadcrumb"
       }
@@ -124,7 +124,8 @@
 }
 </script>
   
-<link rel="stylesheet" href="style.css?v=654d2663">
+  <meta name="mx-cerez-simge" content="gizle" />
+<link rel="stylesheet" href="style.css?v=a0ff7768">
 </head>
 
 <body>
@@ -146,14 +147,20 @@
       }
     })();
   </script>
-  <div id="header"><div class="h0000-db" id="db-k8db01" role="region" aria-label="Demo site notice" data-tone="info" style="--db-bg:var(--mx-site-text, #1b1b1b);--db-fg:var(--mx-site-bg, #ffffff)">
-  <span class="material-symbols-outlined h0000-db-icon" aria-hidden="true">info</span>
-  <p class="h0000-db-text">This is a demo site — the content is fictional and no payment is taken</p>
-  <a class="h0000-db-cta" href="https://webyapar.com/temalar" target="_blank" rel="noopener noreferrer">
-    <span>Get this theme</span><span class="mx-visually-hidden"> (opens in a new tab)</span>
-    <span class="material-symbols-outlined mx-flip h0000-db-arrow" aria-hidden="true">arrow_forward</span>
-  </a>
-  
+  <div id="header"><div class="h0000-db" id="db-k8db01" data-tone="info" style="--db-bg:var(--mx-site-text, #1b1b1b);--db-fg:var(--mx-site-bg, #ffffff)" hidden>
+  <div class="h0000-db-kutu" role="dialog" aria-modal="true" aria-labelledby="db-k8db01-b" aria-describedby="db-k8db01-m" aria-label="Demo site notice">
+    <span class="material-symbols-outlined h0000-db-icon" aria-hidden="true">info</span>
+    <p class="h0000-db-baslik" id="db-k8db01-b">Demo site</p>
+    <p class="h0000-db-text" id="db-k8db01-m">This is a demo site — the content is fictional and no payment is taken</p>
+    <div class="h0000-db-eylem">
+      <button type="button" class="h0000-db-ok" data-db-ok>Got it</button>
+      <a class="h0000-db-cta" href="https://webyapar.com/temalar" target="_blank" rel="noopener noreferrer">
+        <span>Get this theme</span><span class="mx-visually-hidden"> (opens in a new tab)</span>
+        <span class="material-symbols-outlined mx-flip h0000-db-arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      
+    </div>
+  </div>
 </div>
 <script defer src="https://webyapar.com/api/portal/tema-hata.js"></script>
 
@@ -164,65 +171,84 @@
     if (!kok) {
       return;
     }
-    var itilenler = [];
-    var gorulen = [];
+    var ANAHTAR = "mx-demo-onay";
+    var CEREZ = "mx_demo_onay";
 
-    function ustaTasi() {
-      var govde = document.body;
-      if (!govde || kok.parentNode === govde) {
+    function webyaparMi(host) {
+      host = String(host || "").toLowerCase();
+      return host === "webyapar.com" || host === "www.webyapar.com";
+    }
+    function hostAl(adres) {
+      try { return new URL(adres).hostname; } catch (e) { return ""; }
+    }
+    function webyaparIcinde() {
+      if (webyaparMi(location.hostname)) {
+        return true;
+      }
+      var cercevede = false;
+      try { cercevede = window.self !== window.top; } catch (e) { cercevede = true; }
+      if (!cercevede) {
+        return false;
+      }
+      var atalar = location.ancestorOrigins;
+      if (atalar && atalar.length) {
+        for (var i = 0; i < atalar.length; i++) {
+          if (webyaparMi(hostAl(atalar[i]))) { return true; }
+        }
+      }
+      return webyaparMi(hostAl(document.referrer));
+    }
+    function onayliMi() {
+      try { if (localStorage.getItem(ANAHTAR) === "1") { return true; } } catch (e) {}
+      return document.cookie.split(/;\s*/).indexOf(CEREZ + "=1") !== -1;
+    }
+    function onayla() {
+      try { localStorage.setItem(ANAHTAR, "1"); } catch (e) {}
+      var alan = /(^|\.)webyapar\.com$/i.test(location.hostname) ? "; domain=.webyapar.com" : "";
+      document.cookie = CEREZ + "=1; max-age=31536000; path=/; SameSite=Lax" + alan + (location.protocol === "https:" ? "; Secure" : "");
+    }
+
+    if (webyaparIcinde() || onayliMi()) {
+      kok.parentNode.removeChild(kok);
+      return;
+    }
+
+    var ok = kok.querySelector("[data-db-ok]");
+    var onceki = document.activeElement;
+    if (document.body && kok.parentNode !== document.body) {
+      document.body.appendChild(kok);
+    }
+    kok.hidden = false;
+    var eskiTasma = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+
+    function kapat() {
+      onayla();
+      document.documentElement.style.overflow = eskiTasma;
+      document.removeEventListener("keydown", tus, true);
+      if (kok.parentNode) { kok.parentNode.removeChild(kok); }
+      if (onceki && onceki.focus) { try { onceki.focus(); } catch (e) {} }
+    }
+    function tus(e) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        kapat();
         return;
       }
-      var ilk = document.getElementById("header");
-      if (ilk && ilk.parentNode === govde) {
-        govde.insertBefore(kok, ilk);
-      } else {
-        govde.insertBefore(kok, govde.firstChild);
+      if (e.key !== "Tab") {
+        return;
       }
+      var odak = kok.querySelectorAll("button, a[href]");
+      if (!odak.length) { return; }
+      var ilk = odak[0], son = odak[odak.length - 1];
+      if (e.shiftKey && document.activeElement === ilk) { e.preventDefault(); son.focus(); }
+      else if (!e.shiftKey && document.activeElement === son) { e.preventDefault(); ilk.focus(); }
     }
-
-    function adayMi(el) {
-      if (el === kok || kok.contains(el) || el.nodeType !== 1) {
-        return false;
-      }
-      var cs = window.getComputedStyle(el);
-      if ((cs.position !== "fixed" && cs.position !== "sticky") || cs.display === "none") {
-        return false;
-      }
-      
-      return parseFloat(cs.top) === 0 && el.offsetHeight > 0 && el.offsetHeight <= 200;
+    if (ok) {
+      ok.addEventListener("click", kapat);
+      setTimeout(function () { ok.focus(); }, 50);
     }
-
-    function it() {
-      var h = kok.offsetHeight;
-      document.documentElement.style.setProperty("--mx-demo-bandi-h", h + "px");
-      var liste = document.querySelectorAll("#header *, body > *");
-      for (var i = 0; i < liste.length; i++) {
-        var el = liste[i];
-        if (gorulen.indexOf(el) !== -1) {
-          continue;
-        }
-        if (adayMi(el)) {
-          gorulen.push(el);
-          itilenler.push(el);
-        }
-      }
-      for (var j = 0; j < itilenler.length; j++) {
-        itilenler[j].style.top = h + "px";
-      }
-    }
-
-    ustaTasi();
-    it();
-    window.addEventListener("load", function () {
-      ustaTasi();
-      it();
-      setTimeout(it, 400);
-      setTimeout(it, 1500);
-    });
-    window.addEventListener("resize", it);
-    if (window.ResizeObserver) {
-      new window.ResizeObserver(it).observe(kok);
-    }
+    document.addEventListener("keydown", tus, true);
   })();
 </script>
 <header class="h0001-ust-manset h0001-ust-manset--bassiz" >
@@ -294,24 +320,24 @@
   <div id="footer"><footer class="f0000-alt-rozet f0000-alt-rozet--bassiz" >
   <div class="f0000-alt-rozet-ic">
     
-    <div class="f0000-alt-rozet-izgara"><div class="f0000-alt-rozet-marka"><a class="f0000-alt-rozet-logo" href="/en/" aria-label="Home - Volt Elektrik"><img src="/img/logo.png" alt="Volt Elektrik" loading="lazy" decoding="async" /></a><p class="f0000-alt-rozet-hakkinda">Volt Elektrik is a demo theme; the content is fictional.</p></div><div class="f0000-alt-rozet-blok"><h2 class="f0000-alt-rozet-bbaslik">Pages</h2><ul class="f0000-alt-rozet-sayfalar"><li><a class="f0000-alt-rozet-bag" href="/en/">Home</a></li><li><a class="f0000-alt-rozet-bag" href="/en/hizmetler/">Our services</a></li><li><a class="f0000-alt-rozet-bag" href="/en/hakkimizda/">About us</a></li><li><a class="f0000-alt-rozet-bag" href="/en/sorular/">FAQ</a></li><li><a class="f0000-alt-rozet-bag" href="/en/referanslar/">References</a></li><li><a class="f0000-alt-rozet-bag" href="/en/teklif-al/">Get a quote</a></li><li><a class="f0000-alt-rozet-bag" href="/en/iletisim/">Contact</a></li></ul></div><div class="f0000-alt-rozet-blok"><h2 class="f0000-alt-rozet-bbaslik">Services</h2><ul class="f0000-alt-rozet-baglantilar"><li><a class="f0000-alt-rozet-bag" href="/en/hizmetler/">Our services</a></li><li><a class="f0000-alt-rozet-bag" href="/en/hakkimizda/">About us</a></li><li><a class="f0000-alt-rozet-bag" href="/en/referanslar/">References</a></li></ul></div><div class="f0000-alt-rozet-blok"><h2 class="f0000-alt-rozet-bbaslik">Contact</h2><ul class="f0000-alt-rozet-iletisim"><li class="f0000-alt-rozet-il f0000-alt-rozet-il--adres"><span class="f0000-alt-rozet-il-ikon material-symbols-outlined" aria-hidden="true">location_on</span><span class="f0000-alt-rozet-il-ic"><span>Sanayi 1st Street No: 30, Sahinbey, Gaziantep (fictional address)</span></span></li><li class="f0000-alt-rozet-il f0000-alt-rozet-il--tel"><span class="f0000-alt-rozet-il-ikon material-symbols-outlined" aria-hidden="true">call</span><span class="f0000-alt-rozet-il-ic"><a class="f0000-alt-rozet-bag" href="tel:+903420260101"><bdi dir="ltr">+90 342 026 01 01</bdi></a></span></li><li class="f0000-alt-rozet-il f0000-alt-rozet-il--posta"><span class="f0000-alt-rozet-il-ikon material-symbols-outlined" aria-hidden="true">mail</span><span class="f0000-alt-rozet-il-ic"><a class="f0000-alt-rozet-bag" href="mailto:proje@volt.example"><bdi dir="ltr">proje@volt.example</bdi></a></span></li></ul></div><a class="f0000-alt-rozet-muhur" href="#" aria-label="Back to top"><svg class="f0000-alt-rozet-cember" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="f0000-alt-rozet-dm73co-yol" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs><text><textPath href="#f0000-alt-rozet-dm73co-yol" textLength="486" lengthAdjust="spacingAndGlyphs">Volt Elektrik · Volt Elektrik ·</textPath></text></svg><span class="f0000-alt-rozet-ok material-symbols-outlined" aria-hidden="true">arrow_upward</span></a></div><div class="f0000-alt-rozet-alt"><p class="f0000-alt-rozet-telif"><span>&copy; 2026 Volt Elektrik</span><span>All rights reserved.</span></p><div class="f0000-alt-rozet-dil"><nav class="wm-langbar" aria-label="Language Selector"><ul><li class="wm-lang-item"><a href="/tr/misyon/" hreflang="tr" lang="tr">TR</a></li><li class="wm-lang-item wm-lang-active"><a href="/en/misyon/" hreflang="en" lang="en" aria-current="true">EN</a></li><li class="wm-lang-item"><a href="/ar/misyon/" hreflang="ar" lang="ar">AR</a></li></ul></nav></div></div>
+    <div class="f0000-alt-rozet-izgara"><div class="f0000-alt-rozet-marka"><a class="f0000-alt-rozet-logo" href="/en/" aria-label="Home - Volt Elektrik"><img src="/img/logo.png" alt="Volt Elektrik" loading="lazy" decoding="async" /></a><p class="f0000-alt-rozet-hakkinda">Volt Elektrik is a demo theme; the content is fictional.</p></div><div class="f0000-alt-rozet-blok"><h2 class="f0000-alt-rozet-bbaslik">Pages</h2><ul class="f0000-alt-rozet-sayfalar"><li><a class="f0000-alt-rozet-bag" href="/en/">Home</a></li><li><a class="f0000-alt-rozet-bag" href="/en/hizmetler/">Our services</a></li><li><a class="f0000-alt-rozet-bag" href="/en/hakkimizda/">About us</a></li><li><a class="f0000-alt-rozet-bag" href="/en/sorular/">FAQ</a></li><li><a class="f0000-alt-rozet-bag" href="/en/referanslar/">References</a></li><li><a class="f0000-alt-rozet-bag" href="/en/teklif-al/">Get a quote</a></li><li><a class="f0000-alt-rozet-bag" href="/en/iletisim/">Contact</a></li></ul></div><div class="f0000-alt-rozet-blok"><h2 class="f0000-alt-rozet-bbaslik">Services</h2><ul class="f0000-alt-rozet-baglantilar"><li><a class="f0000-alt-rozet-bag" href="/en/hizmetler/">Our services</a></li><li><a class="f0000-alt-rozet-bag" href="/en/hakkimizda/">About us</a></li><li><a class="f0000-alt-rozet-bag" href="/en/referanslar/">References</a></li></ul></div><div class="f0000-alt-rozet-blok"><h2 class="f0000-alt-rozet-bbaslik">Contact</h2><ul class="f0000-alt-rozet-iletisim"><li class="f0000-alt-rozet-il f0000-alt-rozet-il--adres"><span class="f0000-alt-rozet-il-ikon material-symbols-outlined" aria-hidden="true">location_on</span><span class="f0000-alt-rozet-il-ic"><span>Sanayi 1st Street No: 30, Sahinbey, Gaziantep (fictional address)</span></span></li><li class="f0000-alt-rozet-il f0000-alt-rozet-il--tel"><span class="f0000-alt-rozet-il-ikon material-symbols-outlined" aria-hidden="true">call</span><span class="f0000-alt-rozet-il-ic"><a class="f0000-alt-rozet-bag" href="tel:+903420260101"><bdi dir="ltr">+90 342 026 01 01</bdi></a></span></li><li class="f0000-alt-rozet-il f0000-alt-rozet-il--posta"><span class="f0000-alt-rozet-il-ikon material-symbols-outlined" aria-hidden="true">mail</span><span class="f0000-alt-rozet-il-ic"><a class="f0000-alt-rozet-bag" href="mailto:proje@volt.example"><bdi dir="ltr">proje@volt.example</bdi></a></span></li></ul></div><a class="f0000-alt-rozet-muhur" href="#" aria-label="Back to top" data-mx-yukari><svg class="f0000-alt-rozet-cember" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="f0000-alt-rozet-dm73co-yol" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs><text><textPath href="#f0000-alt-rozet-dm73co-yol" textLength="486" lengthAdjust="spacingAndGlyphs">Volt Elektrik · Volt Elektrik ·</textPath></text></svg><span class="f0000-alt-rozet-ok material-symbols-outlined" aria-hidden="true">arrow_upward</span></a></div><div class="f0000-alt-rozet-alt"><p class="f0000-alt-rozet-telif"><span>&copy; 2026 Volt Elektrik</span><span>All rights reserved.</span></p><div class="f0000-alt-rozet-dil"><nav class="wm-langbar" aria-label="Language Selector"><ul><li class="wm-lang-item"><a href="/tr/misyon/" hreflang="tr" lang="tr">TR</a></li><li class="wm-lang-item wm-lang-active"><a href="/en/misyon/" hreflang="en" lang="en" aria-current="true">EN</a></li><li class="wm-lang-item"><a href="/ar/misyon/" hreflang="ar" lang="ar">AR</a></li></ul></nav></div></div>
   </div>
 </footer>
 
 
-<div class="f0001-dk" role="contentinfo" aria-label="Demo credit">
+<script>(function(){if(window.mxYukariKur)return;window.mxYukariKur=1;function k(){var o=[];[document.scrollingElement,document.documentElement,document.body].forEach(function(e){if(e&&o.indexOf(e)<0)o.push(e);});return o;}function g(){var u=window.scrollY>0;k().forEach(function(e){if(e.scrollTop>0||e.scrollHeight>e.clientHeight+8)u=true;});var a=document.querySelectorAll('[data-mx-yukari]');for(var i=0;i<a.length;i++)a[i].style.display=u?'':'none';}document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('[data-mx-yukari]'):null;if(!a)return;e.preventDefault();var z=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,b=z?'auto':'smooth';window.scrollTo({top:0,left:0,behavior:b});k().forEach(function(x){if(x.scrollTop>0&&x.scrollTo)x.scrollTo({top:0,left:0,behavior:b});});});g();window.addEventListener('load',g);window.addEventListener('resize',g);setTimeout(g,1200);setTimeout(g,3500);if(window.ResizeObserver&&document.body){var r=new ResizeObserver(g);r.observe(document.body);for(var c=0;c<document.body.children.length;c++)r.observe(document.body.children[c]);}})();</script><div class="f0001-dk" role="contentinfo" aria-label="Demo credit">
   <p class="f0001-dk-text">This demo was prepared by <bdi class="f0001-dk-brand" dir="ltr">Webyapar</bdi> — <a class="f0001-dk-cta" href="https://webyapar.com/temalar#elektrik" target="_blank" rel="noopener noreferrer"><span>Get this theme</span><span class="mx-visually-hidden"> (opens in a new tab)</span><span class="material-symbols-outlined mx-flip f0001-dk-arrow" aria-hidden="true">arrow_forward</span></a></p>
 </div>
 
-<nav class="wm-yasal" aria-label="Company &amp; Legal" style="box-sizing:border-box;width:100%;max-width:100%;padding:12px 16px;background:var(--mx-site-bg, #FBF7EF);color:var(--mx-site-text, #111111);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere"><strong style="color:var(--mx-site-text, #111111)">Company &amp; Legal</strong><a href="/en/vizyon/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">Vision</a><a href="/en/kalitepolitikamiz/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">Quality Policy</a><a href="/en/gizlilikpolitikasi/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">Privacy Policy</a><a href="/en/kisiselveriler/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">Personal Data</a><a href="/en/kullanicahaklari/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">User Rights</a><a href="/en/yasaluyari/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">Legal Notice</a></nav></div>
+<nav class="wm-yasal" aria-label="Company &amp; Legal" style="box-sizing:border-box;width:100%;max-width:100%;padding:12px 16px;background:var(--mx-site-bg, #FBF7EF);color:var(--mx-site-text, #111111);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere"><strong style="color:var(--mx-site-text, #111111)">Company &amp; Legal</strong><a href="/en/vizyon/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">Vision</a><a href="/en/kalitepolitikamiz/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">Quality Policy</a><a href="/en/gizlilikpolitikasi/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">Privacy Policy</a><a href="/en/kisiselveriler/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">Personal Data</a><a href="/en/kullanicahaklari/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">User Rights</a><a href="/en/yasaluyari/" style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">Legal Notice</a><a href="#" role="button" class="wm-cerez-tercih" data-mx-cerez-tercih style="color:var(--mx-site-text, #111111);padding:6px 0;text-decoration:underline;min-width:0">Cookie Preferences</a></nav></div>
 
   
 
   <script defer src="/src/swiper-bundle.min.js"></script>
   <script defer src="/src/mx-ui.js?v=7c1713d5"></script>
-  <script defer src="/src/mx-store.js?v=76e4af87"></script>
+  <script defer src="/src/mx-store.js?v=f12466fe"></script>
   <script defer type="text/javascript" src="/src/js.js?v=b2eba89f"></script>
-  <script defer src="/src/cookie.js?v=120cf97b"></script>
+  <script defer src="/src/cookie.js?v=2d1346e5"></script>
 
 </body>
 
