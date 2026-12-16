@@ -49,7 +49,7 @@
       },
       "pathnext": "",
       "description": {
-        "tr": "Elektrik tesisatı, pano ve otomasyon; görseller temsilîdir.",
+        "tr": "",
         "en": "Electrical wiring, panels and automation; images are representative.",
         "ar": "تمديدات كهربائية ولوحات وأتمتة؛ الصور تمثيلية."
       }
@@ -141,8 +141,8 @@
         "ar": "اطلب عرض سعر"
       },
       "description": {
-        "tr": "Teklif formu (demo).",
-        "en": "Quote form (demo).",
+        "tr": "Teklif formu.",
+        "en": "Quote form.",
         "ar": "نموذج طلب عرض سعر (تجريبي)."
       },
       "path": "teklif-al",

@@ -1,7 +1,7 @@
 {
   "name": "Volt Elektrik",
   "short_name": "Volt Elektri",
-  "description": "Konut ve işyerleri için elektrik tesisatı, pano ve otomasyon; görseller temsilîdir.",
+  "description": "Electrical wiring, panels and automation for homes and businesses; images are representative.",
   "start_url": "/tr/",
   "scope": "/",
   "display": "standalone",
